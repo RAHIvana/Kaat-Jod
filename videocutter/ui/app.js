@@ -685,7 +685,7 @@
     const P = M.project;
     $('#st-counts').textContent = `${P.cuts.length} cuts · ${P.replacements.length} replaced · ${P.suggestions.length} suggestions · ${P.chapters.length} chapters`;
     const enc = M.info.encoder;
-    $('#st-sys').textContent = `FFmpeg ${M.info.ffmpeg || ''} · Graphics card encoding: ${enc == null ? 'checking…' : enc ? enc.label : 'not available (using CPU)'}`;
+    $('#st-sys').textContent = `Version ${M.info.version || ''} · FFmpeg ${M.info.ffmpeg || ''} · Graphics card encoding: ${enc == null ? 'checking…' : enc ? enc.label : 'not available (using CPU)'}`;
   }
 
   // ======================= waves + polling =======================

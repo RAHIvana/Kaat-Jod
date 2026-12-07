@@ -17,7 +17,7 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from . import APP_NAME, DATA_DIR, analysis, project as P
+from . import APP_NAME, DATA_DIR, VERSION, analysis, project as P
 from .export import Exporter
 from .ff import version as ff_version, hw_encoder, hw_kind, HW_KINDS
 from .jobs import Jobs
@@ -78,7 +78,7 @@ class App:
         self.last_seen = time.time()
         self.export_job = None
         self.dirty = False  # the project here has edits that aren't in the project file yet
-        self.info = {"ffmpeg": ff_version(), "qsv": None, "encoder": None}
+        self.info = {"version": VERSION, "ffmpeg": ff_version(), "qsv": None, "encoder": None}
         threading.Thread(target=self._detect_encoder, daemon=True).start()
         threading.Thread(target=self._clean_cache, daemon=True).start()
         self.load_settings()

@@ -17,3 +17,6 @@ backup/
 # Local machine bits
 *.lnk
 .claude/settings.local.json
+
+# Claude Code local settings
+.claude/
