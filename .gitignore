@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local media, test output and backups (large, personal)
+Samples/
+Seniors_Diwali/
+smartcut_test/
+backup/
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.vcut
+
+# Local machine bits
+*.lnk
+.claude/settings.local.json

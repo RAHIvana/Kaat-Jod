@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Kaat-Jod Zat-Pat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/ui/app.css">
+<link rel="icon" type="image/png" href="/ui/icon.png">
+<script>window.VC_TOKEN = "__TOKEN__";</script>
+</head>
+<body>
+<div id="app">
+  <!-- Start screen: new / open / recent -->
+  <section id="start" class="screen" hidden>
+    <header class="bar">
+      <div class="brand"><img src="/ui/icon.png" alt=""><span class="appname"></span></div>
+      <span class="muted small" style="margin-left:auto">Runs on this computer · nothing is uploaded</span>
+    </header>
+    <div class="start-body">
+      <section class="start-main">
+        <h1>New project</h1>
+        <div class="row gap">
+          <label for="new-name" class="muted">Name</label>
+          <input id="new-name" class="field" value="" placeholder="e.g. Annual Day 2026" style="width:300px">
+          <button id="btn-create" class="primary">Create project</button>
+        </div>
+        <p class="muted">You'll add your phone videos and audio files on the next screen.</p>
+      </section>
+      <aside class="start-side">
+        <div class="eyebrow">Recent projects</div>
+        <div id="recent-list" class="stack"></div>
+        <button id="btn-open-project">Open a project file…</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Import screen -->
+  <section id="import" class="screen" hidden>
+    <header class="bar">
+      <div class="brand"><img src="/ui/icon.png" alt=""><span class="appname"></span></div>
+      <span class="muted small" style="margin-left:auto">Runs on this computer · nothing is uploaded</span>
+    </header>
+    <div class="start-body">
+      <section class="start-main">
+        <div class="row gap wrap"><h1 id="imp-title">Add your files</h1></div>
+        <div class="dropzone">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></svg>
+          <div class="big">Add your phone videos and audio recordings</div>
+          <div class="muted">MP4, MOV, M4A, MP3 or WAV. Add every segment you recorded; they'll be lined up for you.</div>
+          <div class="row gap"><button id="btn-add-files" class="primary">Choose files</button><button id="btn-add-folder">Choose a folder</button></div>
+        </div>
+        <div class="row gap wrap">
+          <strong>Getting your files ready</strong><span id="imp-count" class="muted"></span>
+          <label for="imp-order" class="muted" style="margin-left:auto">Put clips in order by</label>
+          <select id="imp-order" class="field"><option value="time">Time recorded</option><option value="name">File name</option><option value="added">The order I added them</option></select>
+        </div>
+        <div id="imp-list" class="filelist"></div>
+        <div class="optbox" id="imp-preview-row">
+          <input type="checkbox" id="imp-previews" checked>
+          <div class="stack" style="gap:6px">
+            <label for="imp-previews" style="cursor:pointer"><b>Make preview copies for smooth scrubbing <span id="imp-preview-time" class="muted" style="font-weight:400"></span></b></label>
+            <span class="muted small">A small 540p copy of each video, so dragging along the timeline and stepping frame by frame feel instant. Until a copy is ready, or if you turn this off, the editor plays your original 4K file instead: it plays fine, jumping around is just slower. Export always uses the originals.</span>
+            <div class="row gap small" id="imp-parallel-row">
+              <label for="imp-parallel" class="muted">Copies are made in timeline order,</label>
+              <select id="imp-parallel" class="field" style="height:28px;font-size:12px">
+                <option value="1">one at a time (gentlest on a slower PC)</option>
+                <option value="2">two at a time (recommended)</option>
+                <option value="4">four at a time (fastest, for a strong PC)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="muted small">Nothing is lined up or synced automatically: extra camera angles and audio files wait in the media list until you use them for a part. Your original files are never changed.</p>
+        <div class="row gap"><button id="btn-to-editor" class="primary">Open in editor</button><span class="muted small" id="imp-editor-hint">You can start editing right away.</span></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Editor -->
+  <section id="editor" class="screen" hidden>
+    <header class="bar">
+      <div class="brand"><img src="/ui/icon.png" alt=""><span class="appname"></span></div>
+      <div class="vsep"></div>
+      <div class="proj"><input id="proj-name" class="proj-name" aria-label="Project name"><span id="save-state" class="tiny"></span></div>
+      <button id="btn-undo" class="icon" aria-label="Undo (Ctrl+Z)" data-tip="Undo|Ctrl+Z"><i data-ic="undo"></i></button>
+      <button id="btn-redo" class="icon" aria-label="Redo (Ctrl+Y)" data-tip="Redo|Ctrl+Y"><i data-ic="redo"></i></button>
+      <button id="btn-save" data-tip="Save|Save your edits to the project file (Ctrl+S)."><i data-ic="save"></i>Save</button>
+      <button id="btn-saveas" class="ghost" data-tip="Save as…|Save these edits as a new project and keep working on the copy (Ctrl+Shift+S). The original stays as it was.">Save as…</button>
+      <button id="btn-home" class="ghost" data-tip="Projects|Back to your list of projects"><i data-ic="folder"></i>Projects</button>
+      <div style="flex:1"></div>
+      <button id="btn-theme" data-tip="Theme|Switch between dark and light"><i data-ic="contrast"></i>Theme</button>
+      <button id="btn-help" class="ghost"><i data-ic="keyboard"></i>Keyboard shortcuts&nbsp; ?</button>
+      <button id="btn-export" class="primary"><i data-ic="download"></i>Export video</button>
+    </header>
+
+    <div class="workspace">
+      <aside id="bin" class="panel bin standalone"></aside>
+
+      <section class="center">
+        <div id="stage" class="stage">
+          <div id="frame" class="frame">
+            <video id="vid" playsinline preload="auto"></video>
+            <audio id="aud" preload="auto"></audio>
+            <div id="ov-wait" class="ov-wait" hidden></div>
+            <div id="ov-cut" class="ov-cut" hidden><div class="big">✂ Removed in export</div><div id="ov-cut-note"></div></div>
+            <span class="chip tl" id="chip-preview">PREVIEW COPY</span>
+            <span id="chip-skip" class="chip tr blue">Skipping cuts while playing</span>
+            <span id="chip-src" class="chip tr2"></span>
+            <div class="ov-name"><span id="ov-clip"></span><span id="ov-local" class="mono small"></span></div>
+          </div>
+        </div>
+        <div class="clipbar" id="clipbar">
+          <span id="cb-now">0:00</span><div class="trk" id="cb-trk" data-tip="This clip|Click or drag to move inside the clip that's showing. Red marks are cuts."><div id="cb-cuts"></div><div class="fill" id="cb-fill"></div><div class="knob" id="cb-knob"></div></div><span id="cb-len">0:00</span>
+        </div>
+        <div class="transport">
+          <div class="trow">
+            <div class="grp">
+              <button class="tbtn" data-act="prev-edit" aria-label="Previous edit point" data-tip="Previous edit point|Clip start, cut or chapter (↑)"><i data-ic="trackPrev"></i><small>edit</small></button>
+              <button class="tbtn" data-act="back30" data-hold aria-label="Back 30 seconds" data-tip="Back 30 s|Hold to keep going (Page Up)"><i data-ic="skipBack"></i><small>30s</small></button>
+              <button class="tbtn" data-act="back5" aria-label="Back 5 seconds" data-tip="Back 5 s|Shift+←"><i data-ic="rotateBack"></i><small>5s</small></button>
+              <button class="tbtn" data-act="back1s" aria-label="Back 1 second" data-tip="Back 1 s|Ctrl+←"><i data-ic="caretLeft"></i><small>1s</small></button>
+              <button class="tbtn" data-act="back1" aria-label="Back 1 frame" data-tip="Back 1 frame|←"><i data-ic="chevronLeft"></i><small>1 fr</small></button>
+              <button id="btn-play" class="play" data-act="play" aria-label="Play (Space)" data-tip="Play / pause|Space"><span id="play-ic"></span></button>
+              <button class="tbtn" data-act="fwd1" aria-label="Forward 1 frame" data-tip="Forward 1 frame|→"><i data-ic="chevronRight"></i><small>1 fr</small></button>
+              <button class="tbtn" data-act="fwd1s" aria-label="Forward 1 second" data-tip="Forward 1 s|Ctrl+→"><i data-ic="caretRight"></i><small>1s</small></button>
+              <button class="tbtn" data-act="fwd5" aria-label="Forward 5 seconds" data-tip="Forward 5 s|Shift+→"><i data-ic="rotateFwd"></i><small>5s</small></button>
+              <button class="tbtn" data-act="fwd30" data-hold aria-label="Forward 30 seconds" data-tip="Forward 30 s|Hold to keep going (Page Down)"><i data-ic="skipFwd"></i><small>30s</small></button>
+              <button class="tbtn" data-act="next-edit" aria-label="Next edit point" data-tip="Next edit point|Clip start, cut or chapter (↓)"><i data-ic="trackNext"></i><small>edit</small></button>
+            </div>
+            <div class="tbox">
+              <label class="tin" data-tip="Go to a time|Click and type, then Enter (shortcut G). 1:05:30, 95 for seconds, or +30 / -1:00 to move from here."><input id="tc-in" spellcheck="false" autocomplete="off" aria-label="Current time: type a time to jump there"><i data-ic="pencil"></i></label>
+              <div class="tsub"><span id="tc-sub">of 0:00</span> · <span class="aft" data-tip="After cuts|Where this moment lands in the exported video, once the cuts before it are removed. Chapter times use this.">after cuts <b id="tc-out">0:00</b></span></div>
+            </div>
+          </div>
+          <div class="trow">
+            <button class="eb" data-act="in" data-tip="Mark in (I)|Start of the part to cut or replace. Mark both ends, in any order."><span class="ic">[</span>Mark in <kbd>I</kbd></button>
+            <button class="eb" data-act="out" data-tip="Mark out (O)|End of the part to cut or replace. Mark both ends, in any order."><span class="ic">]</span>Mark out <kbd>O</kbd></button>
+            <button class="eb cut" data-act="cut" data-tip="Cut (X)|Leave the marked part out of the export. Your file isn't changed."><span class="ic"><i data-ic="scissors"></i></span>Cut <kbd>X</kbd></button>
+            <button class="eb rep" data-act="replace" data-tip="Replace (R)|Take the marked part's picture or sound from another file."><span class="ic"><i data-ic="swap"></i></span>Replace <kbd>R</kbd></button>
+            <button class="eb chp" data-act="chapter" data-tip="Chapter (M)|Start a new chapter here, for YouTube."><span class="ic"><i data-ic="flag"></i></span>Chapter <kbd>M</kbd></button>
+            <button class="skip on" id="btn-skip" aria-pressed="true" data-tip="Skip cuts while playing|Blue: playback jumps over the red parts, like the final video. Click to turn it off."><i data-ic="skipCuts"></i>Skip cuts</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel insp">
+        <nav id="tabs" class="tabs"></nav>
+        <div id="insp" class="insp-body"></div>
+      </aside>
+    </div>
+
+    <section class="timeline">
+      <div class="tl-tools">
+        <strong>Timeline</strong>
+        <button class="sm" data-act="zoom-out" aria-label="Zoom out (-)">−</button>
+        <input type="range" id="zoom" min="0" max="1000" value="0" aria-label="Zoom">
+        <button class="sm" data-act="zoom-in" aria-label="Zoom in (+)">+</button>
+        <button class="sm" data-act="fit">Fit all</button>
+        <button class="amber find" data-act="find-quiet" data-tip="Find quiet parts|Look for long silent stretches you may want to cut. Nothing is cut until you accept."><i data-ic="quiet"></i>Find quiet parts</button>
+        <button class="amber find" data-act="find-scenes" data-tip="Find scene changes|Look for sudden jumps in the picture, like a recording that was paused and restarted. They show up as markers to review."><i data-ic="movie"></i>Find scene changes</button>
+        <div style="flex:1"></div>
+        <span class="legend"><i class="lg-cut"></i>Cut</span>
+        <span class="legend"><i class="lg-sug"></i>Suggested</span>
+        <span class="legend"><i class="lg-rep"></i>Replaced</span>
+        <span class="legend"><i class="lg-chap"></i>Chapter</span>
+        <span class="muted small tl-hint">Drag a clip to reorder it · Drag a red edge to adjust a cut</span>
+      </div>
+      <div class="tl-body">
+        <div class="tl-heads"><div class="h-ruler"></div><div class="h-chap">Chapters</div><div class="h-pic">Picture</div><div class="h-snd">Sound</div></div>
+        <div id="tl-scroll" class="tl-scroll"><div id="tl-spacer" class="tl-spacer"><canvas id="tl"></canvas></div></div>
+      </div>
+    </section>
+
+    <footer class="status">
+      <span id="st-proxy"></span>
+      <span id="st-len"></span>
+      <span id="st-counts"></span>
+      <span id="st-sys" style="margin-left:auto"></span>
+    </footer>
+  </section>
+
+  <div id="modal" class="modal" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+  <div id="stopped" class="stopped" hidden><div class="dialog">
+    <h2>The editor has stopped</h2>
+    <span>This window lost its connection to the app, so changes here can't be saved. Your last edits are kept in a recovery copy.</span>
+    <span class="muted small">Close this window and start the app again from its shortcut. When you open the project, it offers to bring the edits back.</span>
+  </div></div>
+</div>
+<script src="/ui/util.js"></script>
+<script src="/ui/timeline.js"></script>
+<script src="/ui/player.js"></script>
+<script src="/ui/app.js"></script>
+</body>
+</html>
