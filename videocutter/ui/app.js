@@ -1067,6 +1067,25 @@
     $('#btn-redo').onclick = () => app.redo();
     $('#btn-help').onclick = openHelp;
     $('#btn-export').onclick = openExport;
+    // Export dialog: remember each choice in the project's export settings (what the export actually uses).
+    $('#modal').addEventListener('click', e => {
+      if (!$('#exp-h')) return;
+      const md = e.target.closest('[data-mode]'), pr = e.target.closest('[data-preset]');
+      if (!md && !(pr && !pr.disabled)) return;
+      const E = M.project.export;
+      E.out_path = ($('#exp-out') && $('#exp-out').value.trim()) || E.out_path;
+      if (md) E.mode = md.dataset.mode;
+      if (pr) E.preset = pr.dataset.preset;
+      showSaveState(); scheduleSave(); renderExport();
+    });
+    $('#modal').addEventListener('change', e => {
+      if (!$('#exp-h')) return;
+      const k = e.target.dataset && e.target.dataset.opt;
+      if (k) { M.project.export[k] = e.target.checked; showSaveState(); scheduleSave(); }
+    });
+    $('#modal').addEventListener('input', e => {
+      if (e.target.id === 'exp-out') { M.project.export.out_path = e.target.value; showSaveState(); scheduleSave(); }
+    });
     $('#proj-name').addEventListener('change', e => { M.project.name = e.target.value.trim() || 'Untitled project'; scheduleSave(); });
     $('#zoom').oninput = e => { const lo = Math.log(tl.minPps), hi = Math.log(tl.maxPps); tl.setZoom(Math.exp(lo + (hi - lo) * e.target.value / 1000)); };
 
