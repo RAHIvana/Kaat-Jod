@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" alt="Zat-Pat Kaat-Jod video editor" width="820"></p>
+<p align="center"><img src="docs/banner.png" alt="Kaat-Jod Zat-Pat video editor" width="820"></p>
 
 <p align="center"><img src="docs/icon.png" alt="" width="96"></p>
 
