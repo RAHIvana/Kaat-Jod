@@ -3,12 +3,13 @@
 <h1 align="center">Kaat-Jod Zat-Pat</h1>
 
 <p align="center"><b>Free, fast video cutter and joiner for Windows.</b><br>
-Join clips, cut out the parts you don't want, add YouTube chapters, and export a 2-hour 4K video in minutes,<br>
-without re-encoding the whole thing. Runs on your own computer; nothing is uploaded.</p>
+Join clips, cut out the parts you don't want, and export a 2-hour 4K video in minutes, without re-encoding the whole thing.<br>
+Mark YouTube chapters while you edit and get a ready-to-paste chapter list for the final video. Runs on your own computer; nothing is uploaded.</p>
 
 <p align="center">
 <a href="#install">Install</a> ·
 <a href="#features">Features</a> ·
+<a href="#youtube-chapters-while-you-edit">YouTube chapters</a> ·
 <a href="#how-fast">How fast</a> ·
 <a href="#how-to-use-it">How to use it</a> ·
 <a href="#faq">FAQ</a>
@@ -18,7 +19,7 @@ without re-encoding the whole thing. Runs on your own computer; nothing is uploa
 
 **Kaat-Jod** (काट-जोड़ / કાટ-જોડ) means "cut and join". **Zat-Pat** (झट-पट / ઝટ-પટ) means "quick".
 
-It was made for long recordings of family and community events (weddings, school annual days, Diwali programs,
+It was made for long recordings of family and community events (weddings, school annual days, Diwali and other cultural programs,
 concerts) shot on a phone, an action camera or a drone: many clips, lots of dead time between items, and a final video
 that should go on YouTube with a chapter for every performance.
 
@@ -30,9 +31,8 @@ that should go on YouTube with a chapter for every performance.
   so there is no quality loss and a 2-hour 4K video exports in minutes, not hours.
 - **Uses your graphics hardware**: Intel Quick Sync (integrated graphics), NVIDIA NVENC and AMD AMF, with the
   processor as a fallback.
-- **YouTube chapters while you edit**: press `M` to add a named chapter anywhere. Chapter times follow your cuts
-  automatically; export writes them into the video and also makes a `- chapters.txt` list ready to paste into
-  the YouTube description.
+- **YouTube chapters while you edit**: press `M` at the start of each item and name it. Export gives you the chapter
+  list for the final video, with every time already adjusted for your cuts (see [below](#youtube-chapters-while-you-edit)).
 - **Find quiet parts** and **Find scene changes** suggest places to cut. Nothing is cut until you accept a suggestion.
 - **Replace picture or sound** for a stretch with another file, for example the sound from a separate audio recorder,
   or the picture from a second camera. One source at a time, never mixed.
@@ -41,6 +41,33 @@ that should go on YouTube with a chapter for every performance.
 - **Private**: everything runs on your computer. No account, no upload, no watermark.
 - **Free** for personal use and for non-profit groups (see [License](#license)).
 - Dark and light themes, a full set of keyboard shortcuts, and layouts for wide and squarer screens.
+
+## YouTube chapters while you edit
+
+Mark chapters as you go, on the raw clips: press `M` where each item starts and type its name. You never work out a
+single time yourself.
+
+When you export, Kaat-Jod Zat-Pat works out where every chapter lands in the **final** video, after all your cuts and
+joins, and gives you:
+
+- **chapters inside the video file**, so players such as VLC show them;
+- **a `- chapters.txt` file** next to the video, ready to paste into the YouTube description. YouTube turns the times
+  into chapters on the progress bar.
+
+For example, a 2-hour event with 20 chapters, cut from 8 clips with 29 cuts, gave a list like this:
+
+```
+0:00 Welcome
+3:28 Lamp lighting
+11:34 Opening prayer
+20:43 Welcome song
+25:21 Solo dance
+33:01 Skit
+...
+1:49:56 Closing
+```
+
+Cut something out later or move a clip, and the chapter times follow automatically the next time you export.
 
 ## How fast
 
