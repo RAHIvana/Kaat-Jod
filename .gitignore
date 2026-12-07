@@ -19,3 +19,8 @@ backup/
 
 # Claude Code local settings
 .claude/
+
+# Packaging: bundled FFmpeg and build output
+/ffmpeg/
+/build/
+/dist/

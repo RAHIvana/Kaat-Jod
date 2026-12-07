@@ -1,0 +1,75 @@
+# Builds the Windows installer and portable zip.
+# - Push a tag like v1.0.1 (it must match VERSION in videocutter/__init__.py): the files are attached to that
+#   GitHub release, which is created from the CHANGELOG section if it doesn't exist yet.
+# - Or run it by hand (Actions > Build Windows app > Run workflow): the files are kept as a build artifact.
+name: Build Windows app
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      FFMPEG_TAG: "9.1"  # FFmpeg release from https://github.com/GyanD/codexffmpeg (gyan.dev builds)
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install build tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r packaging/requirements-build.txt
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+
+      - name: Check the tag matches the app version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          $v = (Select-String -Path videocutter/__init__.py -Pattern 'VERSION = "([^"]+)"').Matches[0].Groups[1].Value
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match VERSION $v" }
+
+      - name: Download FFmpeg
+        run: |
+          gh release download $env:FFMPEG_TAG --repo GyanD/codexffmpeg --pattern "ffmpeg-$env:FFMPEG_TAG-essentials_build.zip" --dir ffdl
+          Expand-Archive (Get-ChildItem ffdl\*.zip).FullName -DestinationPath ffdl
+
+      - name: Build app, portable zip and installer
+        run: |
+          $bin = (Get-ChildItem ffdl -Recurse -Filter ffmpeg.exe | Select-Object -First 1).DirectoryName
+          ./packaging/build.ps1 -FFmpegDir $bin
+          Get-ChildItem dist\Kaat-Jod-* | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content -Encoding ascii dist\SHA256SUMS.txt
+          Get-Content dist\SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kaat-jod-windows
+          path: |
+            dist/Kaat-Jod-Setup-*.exe
+            dist/Kaat-Jod-*-portable-win64.zip
+            dist/SHA256SUMS.txt
+          retention-days: 14
+
+      - name: Attach to the GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $files = @((Get-ChildItem dist\Kaat-Jod-Setup-*.exe).FullName, (Get-ChildItem dist\Kaat-Jod-*-portable-win64.zip).FullName, "dist\SHA256SUMS.txt")
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) {
+            $v = $tag.TrimStart("v")
+            $lines = Get-Content CHANGELOG.md
+            $start = [array]::IndexOf($lines, ($lines | Where-Object { $_ -like "## $v*" } | Select-Object -First 1))
+            $notes = if ($start -ge 0) { ($lines[($start + 1)..($lines.Count - 1)] | ForEach-Object -Begin { $stop = $false } -Process { if ($_ -like "## *") { $stop = $true }; if (-not $stop) { $_ } }) -join "`n" } else { "" }
+            $notes | Set-Content -Encoding utf8 notes.md
+            gh release create $tag --title "Kaat-Jod Zat-Pat $v" --notes-file notes.md --latest
+          }
+          gh release upload $tag @files --clobber

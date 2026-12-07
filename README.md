@@ -90,26 +90,35 @@ Smart and Fast export work with H.264 and HEVC (H.265) video, which is what almo
 
 ## Install
 
-Kaat-Jod Zat-Pat runs on **Windows 10 and 11 (64-bit)**. A one-click installer is planned; for now:
+Kaat-Jod Zat-Pat runs on **Windows 10 and 11 (64-bit)**. Everything it needs, including FFmpeg, is in the download.
 
-1. Install **Python 3.12 or newer** from [python.org](https://www.python.org/downloads/), and **FFmpeg**:
-   ```powershell
-   winget install Gyan.FFmpeg
-   ```
-2. Download this repository (green **Code** button → **Download ZIP**) and unzip it, or `git clone` it.
-3. In that folder, open PowerShell and run:
+1. Go to the [latest release](https://github.com/RAHIvana/Kaat-Jod/releases/latest) and download
+   **Kaat-Jod-Setup-*version*.exe**.
+2. Run it. Windows may show **"Windows protected your PC"** because the installer isn't code-signed yet:
+   click **More info**, then **Run anyway**.
+3. It installs for your user account (no administrator password needed) and adds Kaat-Jod Zat-Pat to the Start menu,
+   and to the Desktop if you tick that box.
+
+The app opens in its own window, using Microsoft Edge (built into Windows) or Google Chrome. Closing the window stops it.
+
+**No installer?** The release also has a **portable zip**: unzip it anywhere and run `Kaat-Jod.exe`.
+To uninstall, use **Settings → Apps**; your projects and exported videos are kept.
+
+<details>
+<summary>Run from source (for developers)</summary>
+
+1. Install **Python 3.12 or newer** and **FFmpeg** (`winget install Gyan.FFmpeg`).
+2. Clone this repository, then in its folder:
    ```powershell
    python -m venv .venv
    .venv\Scripts\pip install -r requirements.txt
    ```
-4. Double-click **Kaat-Jod.bat** to start it. It opens in its own window (Google Chrome or Microsoft Edge is used
-   for the window); closing the window stops the app.
+3. Double-click **Kaat-Jod.bat**, or make Desktop and Start-menu shortcuts with
+   `.venv\Scripts\python.exe tools\make_shortcuts.py`.
 
-To put a shortcut on the Desktop and in the Start menu, run this once from the same folder:
-
-```powershell
-.venv\Scripts\python.exe tools\make_shortcuts.py
-```
+To build the installer yourself: `powershell -File packaging\build.ps1` (needs the tools in `packaging\requirements-build.txt`
+and Inno Setup 6). Pushing a version tag builds it on GitHub Actions and attaches it to the release.
+</details>
 
 ## How to use it
 
@@ -153,7 +162,7 @@ Kaat-Jod Zat-Pat copies the compressed video as it is and re-encodes only the fe
 **Does it mix or blend audio?** No, on purpose. Each moment of the final video has picture from one file and sound from one file.
 It is built for fast, clean cutting and joining, not for multi-track editing.
 
-**Mac or Linux?** Not yet. Windows only for now.
+**Mac or Linux?** Not yet. Windows only for now; a Mac version is planned.
 
 ## Where things are kept
 

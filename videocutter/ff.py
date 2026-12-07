@@ -3,11 +3,28 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import threading
 
 NOWIN = 0x08000000 if os.name == "nt" else 0  # CREATE_NO_WINDOW: no console flashes under pythonw
-FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
-FFPROBE = shutil.which("ffprobe") or "ffprobe"
+
+
+def _find(name):
+    """The FFmpeg that ships with the installed app (an ffmpeg folder next to it) wins over one on the PATH."""
+    exe = name + (".exe" if os.name == "nt" else "")
+    if getattr(sys, "frozen", False):
+        home = os.path.dirname(sys.executable)
+    else:
+        home = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for d in (os.path.join(home, "ffmpeg"), home):
+        p = os.path.join(d, exe)
+        if os.path.isfile(p):
+            return p
+    return shutil.which(name) or name
+
+
+FFMPEG = _find("ffmpeg")
+FFPROBE = _find("ffprobe")
 
 
 class Cancelled(Exception):

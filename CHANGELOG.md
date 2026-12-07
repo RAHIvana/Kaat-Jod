@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-07)
+
+- Windows installer and portable zip, built on GitHub Actions. FFmpeg is included, so nothing else needs installing.
+- The app uses the FFmpeg that ships with it, and falls back to one on the PATH when run from source.
+- Version number shown in the status bar.
+
 ## 1.0.0 (2026-12-07)
 
 First public release.
