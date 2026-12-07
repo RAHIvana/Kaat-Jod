@@ -18,7 +18,7 @@ without re-encoding the whole thing. Runs on your own computer; nothing is uploa
 
 **Kaat-Jod** (काट-जोड़ / કાટ-જોડ) means "cut and join". **Zat-Pat** (झट-पट / ઝટ-પટ) means "quick".
 
-It was made for long recordings of family and community events (weddings, school annual days, Diwali programs,
+It was made for long recordings of family and community events (weddings, school annual days, festivals,
 concerts) shot on a phone, an action camera or a drone: many clips, lots of dead time between items, and a final video
 that should go on YouTube with a chapter for every performance.
 
@@ -48,7 +48,7 @@ Measured on a laptop with integrated graphics (Intel Core Ultra 9 285H, Arc 140T
 
 | Project | Source files | Final video | Re-encoded | Export time |
 |---|---|---|---|---|
-| Diwali program: 8 DJI clips, 29 cuts, 20 chapters | 37 GB, H.264 4K 30 fps | 1 h 59 min, 31 GB | 391 frames (13 s) | **7 min 18 s** |
+| Event recording: 8 DJI clips, 29 cuts, 20 chapters | 37 GB, H.264 4K 30 fps | 1 h 59 min, 31 GB | 391 frames (13 s) | **7 min 18 s** |
 
 Smart export re-encoded 13 seconds of a 2-hour video and copied the other 214,507 frames as they were.
 Re-encoding the whole video at the same quality would take far longer.
