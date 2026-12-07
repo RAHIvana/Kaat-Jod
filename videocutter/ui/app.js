@@ -1254,7 +1254,8 @@
   // ======================= boot =======================
   async function boot() {
     document.querySelectorAll('i[data-ic]').forEach(i => { i.outerHTML = VC.ic(i.dataset.ic, 18); });
-    document.querySelectorAll('.appname').forEach(el => { el.textContent = VC.APP_NAME; });
+    // Name styled like the banner: KAAT-JOD big in pink, ZAT-PAT smaller in lime.
+    document.querySelectorAll('.appname').forEach(el => { el.innerHTML = '<span class="kj">Kaat-Jod</span> <span class="zp">Zat-Pat</span>'; el.setAttribute('aria-label', VC.APP_NAME); });
     document.title = VC.APP_NAME;
     let th = 'dark'; try { th = localStorage.getItem('vc-theme') || 'dark'; } catch (e) { /* private window */ }
     document.documentElement.dataset.theme = th;

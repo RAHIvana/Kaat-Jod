@@ -1,5 +1,6 @@
 /* ---------- themes ---------- */
 :root, [data-theme="dark"] {
+  --brand-kj: #FF1493; --brand-zp: #DFFF1A;
   --bg: #0F1115; --panel: #171B22; --panel2: #1C212A; --line: #323A48; --line2: #262C37;
   --text: #F4F6FA; --muted: #AEB7C6; --soft: #C9D1DE; --cap: #C9D1DE;
   --accent: #4C8DFF; --accent1: #74A6FF; --accent-bg: rgba(76,141,255,.16); --ring: rgba(76,141,255,.24); --on-accent: #fff;
@@ -14,6 +15,7 @@
   color-scheme: dark;
 }
 [data-theme="light"] {
+  --brand-kj: #E0007A; --brand-zp: #6A8A00;
   --bg: #F2F4F7; --panel: #FFFFFF; --panel2: #F7F9FB; --line: #D5DAE2; --line2: #E4E8EE;
   --text: #1A1E26; --muted: #5B6474; --soft: #3E4654; --cap: #4E5868;
   --accent: #2463EB; --accent1: #4A82F5; --accent-bg: rgba(36,99,235,.10); --ring: rgba(36,99,235,.18); --on-accent: #fff;
@@ -64,7 +66,12 @@ input.field:focus, select.field:focus, textarea.field:focus, .proj-name:focus { 
 .bar { min-height: 56px; display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--panel);
   border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; margin-right: 6px; }
-.brand img { width: 24px; height: 24px; }
+.brand img { width: 28px; height: 28px; }
+/* App name styled like the banner: KAAT-JOD big in pink, ZAT-PAT smaller in lime, heavy italic capitals. */
+.appname { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; font-family: "Segoe UI Black", "Arial Black", system-ui, sans-serif;
+  font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: .01em; line-height: 1; }
+.appname .kj { color: var(--brand-kj); font-size: 20px; }
+.appname .zp { color: var(--brand-zp); font-size: 13px; }
 .vsep { width: 1px; height: 26px; background: var(--line); }
 .proj { display: flex; flex-direction: column; padding: 0 6px; }
 .proj-name { font: inherit; font-weight: 600; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 1px 4px; width: 240px; }
